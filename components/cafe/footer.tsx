@@ -66,9 +66,26 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--cafe-line)] py-5">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-[var(--cafe-line)] py-5">
           <span className="cafe-eyebrow-fa text-[9px] text-[var(--cafe-muted)]">
             {cafeCopy.footer.rights}
+          </span>
+          <span className="order-last inline-flex w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1 sm:order-none sm:w-auto">
+            <span
+              aria-hidden="true"
+              className="hidden h-px w-4 shrink-0 bg-[var(--cafe-line-strong)] sm:inline-block"
+            />
+            <span className="cafe-eyebrow-fa text-[9.5px] text-[var(--cafe-muted)]">
+              {cafeCopy.footer.designerLabel}
+            </span>
+            <a
+              href={cafeCopy.footer.designerHref}
+              target="_blank"
+              rel="noreferrer"
+              className="cafe-underline cafe-mono-fa whitespace-nowrap pb-0.5 text-[10px] font-medium text-[var(--cafe-gold-soft)] transition-colors hover:text-[var(--cafe-gold)]"
+            >
+              {cafeCopy.footer.designerName}
+            </a>
           </span>
           <a
             href="#home"

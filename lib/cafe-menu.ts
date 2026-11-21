@@ -144,6 +144,9 @@ export const cafeCopy = {
     tagline: "جایی برای طعمِ بهتر زندگی",
     rights: "© ۱۴۰۵ کافه ماهور — تهران",
     top: "بازگشت به بالا",
+    designerLabel: "طراحی وب‌سایت:",
+    designerName: "امین محمدزاده",
+    designerHref: "https://github.com/Aminsonic3",
   },
 
   common: {

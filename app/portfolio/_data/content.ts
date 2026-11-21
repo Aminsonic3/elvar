@@ -109,6 +109,9 @@ export type SiteContent = {
     rights: string;
     backToTop: string;
     builtWith: string;
+    designedBy: string;
+    designerName: string;
+    designerHref: string;
   };
 };
 
@@ -263,6 +266,9 @@ export const siteContent: Record<Lang, SiteContent> = {
       rights: "© ۲۰۲۶ امین محمدزاده. تمام حقوق محفوظ است.",
       backToTop: "بازگشت به بالا",
       builtWith: "ساخته‌شده با Next.js و Tailwind CSS",
+      designedBy: "طراحی وب‌سایت:",
+      designerName: "امین محمدزاده",
+      designerHref: "https://github.com/Aminsonic3",
     },
   },
   en: {
@@ -412,6 +418,9 @@ export const siteContent: Record<Lang, SiteContent> = {
       rights: "© 2026 Amin Mohammadzadeh. All rights reserved.",
       backToTop: "Back to top",
       builtWith: "Built with Next.js and Tailwind CSS",
+      designedBy: "Website designed by",
+      designerName: "Amin Mohammadzadeh",
+      designerHref: "https://github.com/Aminsonic3",
     },
   },
 };
