@@ -49,6 +49,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -84,6 +85,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -127,4 +129,35 @@
   html {
     @apply font-sans;
   }
+}
+
+/* Theme-aware page background */
+body {
+  background-color: #f6f8fc;
+  background-image:
+    radial-gradient(
+      60rem 42rem at 85% -10%,
+      rgba(59, 130, 246, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      42rem 32rem at 5% 15%,
+      rgba(147, 51, 234, 0.06),
+      transparent 55%
+    );
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.dark body {
+  background-color: #05070d;
+  background-image:
+    linear-gradient(rgba(2, 6, 23, 0.78), rgba(2, 6, 23, 0.8)),
+    url("/lightning.avif");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }

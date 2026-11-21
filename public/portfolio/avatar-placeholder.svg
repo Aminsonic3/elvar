@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="pf-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1524"/>
+      <stop offset="0.55" stop-color="#080d17"/>
+      <stop offset="1" stop-color="#05070d"/>
+    </linearGradient>
+    <radialGradient id="pf-glow" cx="50%" cy="22%" r="62%">
+      <stop offset="0" stop-color="#2563eb" stop-opacity="0.42"/>
+      <stop offset="0.6" stop-color="#1d4ed8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1d4ed8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pf-sil" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#26364f"/>
+      <stop offset="0.55" stop-color="#1a2537"/>
+      <stop offset="1" stop-color="#111a28"/>
+    </linearGradient>
+    <linearGradient id="pf-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity="0.9"/>
+      <stop offset="0.6" stop-color="#3b82f6" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pf-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05070d" stop-opacity="0.95"/>
+    </linearGradient>
+    <pattern id="pf-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="800" fill="url(#pf-bg)"/>
+  <rect width="640" height="800" fill="url(#pf-grid)"/>
+  <rect width="640" height="800" fill="url(#pf-glow)"/>
+
+  <circle cx="320" cy="262" r="150" fill="none" stroke="#3b82f6" stroke-opacity="0.16" stroke-width="1.5"/>
+  <circle cx="320" cy="262" r="196" fill="none" stroke="#3b82f6" stroke-opacity="0.08" stroke-width="1"/>
+
+  <path d="M320 392c-96 0-177 61-212 154-19 47-29 108-31 176-.3 8 6 18 18 18h450c12 0 18-10 18-18-2-68-12-129-31-176-35-93-116-154-212-154z" fill="url(#pf-sil)"/>
+  <path d="M320 392c-96 0-177 61-212 154-19 47-29 108-31 176-.3 8 6 18 18 18h74c0-116 63-210 151-210s151 94 151 210h74c12 0 18-10 18-18-2-68-12-129-31-176-35-93-116-154-212-154z" fill="#0e1726" opacity="0.35"/>
+  <path d="M468 548c22 42 34 108 36 192-8 2-16 2-24 0-4-78-18-142-40-180 9-5 19-9 28-12z" fill="url(#pf-rim)"/>
+
+  <circle cx="320" cy="272" r="108" fill="url(#pf-sil)"/>
+  <path d="M405 208c22 26 35 59 35 95a108 108 0 0 1-108 108c-19 0-37-5-52-13 15 4 30 6 46 6 60 0 109-45 109-101 0-37-16-70-40-92z" fill="url(#pf-rim)"/>
+  <path d="M320 164c-46 0-84 31-94 73 12-28 34-48 62-54 39-9 78 8 100 40-3-33-33-59-68-59z" fill="#3b82f6" opacity="0.12"/>
+
+  <path d="M212 398c34-20 69-30 108-30s74 10 108 30c-34-13-69-20-108-20s-74 7-108 20z" fill="#60a5fa" opacity="0.18"/>
+
+  <rect y="620" width="640" height="180" fill="url(#pf-fade)"/>
+  <path d="M56 60v-24h24M584 60v-24h-24M56 740v24h24M584 740v24h-24" fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,544 @@
+/* ============================================================
+   MAHOOR — scoped design system (Persian only)
+   Navy-black canvas, warm amber light, gold hairlines, Nastaliq
+   display type. Everything is namespaced under .cafe-root.
+   ============================================================ */
+
+/* Canvas: the cafe owns the whole viewport. */
+html:has(.cafe-root),
+html body:has(.cafe-root) {
+  background-color: #05070d;
+  background-image: none;
+  scrollbar-color: #3a332666 #05070d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.cafe-root) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Tokens also live on portals, which render outside .cafe-root. */
+:where(.cafe-root, .cafe-portal) {
+  --cafe-ink: #05070d;
+  --cafe-ink-2: #070a12;
+  --cafe-navy: #0a1020;
+  --cafe-surface: #0c1220;
+  --cafe-surface-2: #121a2b;
+  --cafe-cream: #f2e9d8;
+  --cafe-cream-dim: #d9cdb8;
+  --cafe-muted: #9d9688;
+  --cafe-gold: #c9a46a;
+  --cafe-gold-soft: #e4c794;
+  --cafe-amber: #e0a95b;
+  --cafe-line: rgba(228, 199, 148, 0.14);
+  --cafe-line-strong: rgba(228, 199, 148, 0.3);
+
+  color-scheme: dark;
+}
+
+.cafe-root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background-color: var(--cafe-ink);
+  background-image:
+    radial-gradient(
+      70rem 46rem at 85% -8%,
+      rgba(224, 169, 91, 0.1),
+      transparent 62%
+    ),
+    radial-gradient(
+      52rem 40rem at 4% 24%,
+      rgba(201, 164, 106, 0.055),
+      transparent 68%
+    );
+  color: var(--cafe-cream);
+  font-family: var(--font-cafe-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+.cafe-portal {
+  color: var(--cafe-cream);
+  font-family: Vazirmatn, "Vazirmatn Fallback", ui-sans-serif, system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cafe-portal .cafe-nastaliq {
+  font-family: "Noto Nastaliq Urdu", "Noto Nastaliq Urdu Fallback", serif;
+}
+
+.cafe-portal .cafe-eyebrow-fa,
+.cafe-portal .cafe-mono-fa {
+  font-family: Vazirmatn, "Vazirmatn Fallback", sans-serif;
+}
+
+/* The hero photo needs its own dark canvas edge. */
+.cafe-root ::selection {
+  background: var(--cafe-gold);
+  color: var(--cafe-ink);
+}
+
+@layer components {
+  /* ---------- typography ---------- */
+
+  .cafe-nastaliq {
+    font-family: var(--font-nastaliq), "Noto Nastaliq Urdu", serif;
+    font-weight: 500;
+    line-height: 1.85;
+    letter-spacing: 0;
+    font-feature-settings: "liga" 1, "calt" 1;
+    word-spacing: 0.02em;
+  }
+
+  .cafe-latin {
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  .cafe-eyebrow {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .cafe-eyebrow-fa {
+    font-family: var(--font-cafe-body), sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.8;
+  }
+
+  .cafe-mono {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  .cafe-mono-fa {
+    font-family: var(--font-cafe-body), sans-serif;
+    font-variant-numeric: normal;
+    letter-spacing: 0;
+  }
+
+  .cafe-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* ---------- layout ---------- */
+
+  .cafe-container {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .cafe-container {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .cafe-container {
+      padding-inline: 4rem;
+    }
+  }
+
+  /* ---------- hero photo treatment ---------- */
+
+  /* Photo sits on the left; melt its right edge into the navy page. */
+  .cafe-hero-fade {
+    background-image: linear-gradient(
+      to right,
+      transparent 34%,
+      rgba(5, 7, 13, 0.55) 62%,
+      var(--cafe-ink) 92%
+    );
+  }
+
+  .cafe-hero-bottom {
+    background-image: linear-gradient(
+      to top,
+      var(--cafe-ink) 0%,
+      rgba(5, 7, 13, 0.45) 26%,
+      transparent 55%
+    );
+  }
+
+  /* ---------- controls ---------- */
+
+  .cafe-root :focus-visible,
+  .cafe-portal :focus-visible {
+    outline: 1px solid var(--cafe-gold);
+    outline-offset: 4px;
+  }
+
+  .cafe-no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .cafe-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cafe-underline {
+    position: relative;
+  }
+
+  .cafe-underline::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -0.45rem;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--cafe-gold),
+      transparent
+    );
+    opacity: 0;
+    transform: scaleX(0.2);
+    transition:
+      transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 400ms ease;
+  }
+
+  .cafe-underline:hover::after,
+  .cafe-underline:focus-visible::after,
+  .cafe-underline[data-active="true"]::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .cafe-field {
+    width: 100%;
+    border: 1px solid var(--cafe-line);
+    background: rgba(5, 7, 13, 0.6);
+    color: var(--cafe-cream);
+    transition:
+      border-color 300ms ease,
+      background-color 300ms ease;
+  }
+
+  .cafe-field:focus {
+    border-color: rgba(201, 164, 106, 0.55);
+    background: rgba(10, 16, 32, 0.9);
+    outline: none;
+  }
+
+  .cafe-field::placeholder {
+    color: rgba(157, 150, 136, 0.7);
+  }
+
+  .cafe-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201, 164, 106, 0.35) transparent;
+  }
+
+  .cafe-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .cafe-scroll::-webkit-scrollbar-thumb {
+    background: rgba(201, 164, 106, 0.32);
+    border-radius: 999px;
+  }
+
+  /* ---------- ornament & texture ---------- */
+
+  .cafe-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.3;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  .cafe-rule {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(201, 164, 106, 0.45),
+      transparent
+    );
+  }
+
+  .cafe-gold-text {
+    color: var(--cafe-gold-soft);
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .cafe-gold-text {
+      background-image: linear-gradient(
+        158deg,
+        #f4dfb8 0%,
+        #e4c794 32%,
+        #c9a46a 72%,
+        #b98d52 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+  }
+
+  /* ---------- gold panel masks ---------- */
+
+  .cafe-gold-mask-left {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 20%,
+      transparent 52%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 20%,
+      transparent 52%
+    );
+  }
+
+  .cafe-gold-mask-bottom {
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 0%,
+      #000 24%,
+      transparent 60%
+    );
+    mask-image: linear-gradient(
+      to top,
+      #000 0%,
+      #000 24%,
+      transparent 60%
+    );
+  }
+
+  .cafe-gold-mask-right {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 58%,
+      transparent 84%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 58%,
+      transparent 84%
+    );
+  }
+
+  /* ---------- menu atmosphere ---------- */
+
+  .cafe-wave-suppress {
+    -webkit-mask-image: radial-gradient(
+      62% 48% at 52% 26%,
+      #000 0%,
+      #000 36%,
+      transparent 74%
+    );
+    mask-image: radial-gradient(
+      62% 48% at 52% 26%,
+      #000 0%,
+      #000 36%,
+      transparent 74%
+    );
+  }
+
+  .cafe-card-glow {
+    background: radial-gradient(
+      150px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(228, 199, 148, 0.22),
+      transparent 66%
+    );
+  }
+
+  .cafe-card-trace {
+    animation: cafe-card-trace 3s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .cafe-rail-card:hover .cafe-card-trace,
+  .cafe-rail-card:focus-visible .cafe-card-trace {
+    animation-play-state: running;
+  }
+
+  @media (max-width: 1023px) {
+    .cafe-gold-mask-left {
+      -webkit-mask-image: linear-gradient(
+        to right,
+        #000 0%,
+        #000 16%,
+        transparent 44%
+      );
+      mask-image: linear-gradient(
+        to right,
+        #000 0%,
+        #000 16%,
+        transparent 44%
+      );
+    }
+
+    .cafe-gold-mask-bottom {
+      -webkit-mask-image: linear-gradient(
+        to top,
+        #000 0%,
+        #000 20%,
+        transparent 52%
+      );
+      mask-image: linear-gradient(
+        to top,
+        #000 0%,
+        #000 20%,
+        transparent 52%
+      );
+    }
+  }
+
+  @media (max-width: 639px) {
+    .cafe-gold-mask-left {
+      -webkit-mask-image: linear-gradient(
+        to right,
+        #000 0%,
+        #000 11%,
+        transparent 32%
+      );
+      mask-image: linear-gradient(
+        to right,
+        #000 0%,
+        #000 11%,
+        transparent 32%
+      );
+    }
+
+    .cafe-gold-mask-bottom {
+      -webkit-mask-image: linear-gradient(
+        to top,
+        #000 0%,
+        #000 14%,
+        transparent 38%
+      );
+      mask-image: linear-gradient(
+        to top,
+        #000 0%,
+        #000 14%,
+        transparent 38%
+      );
+    }
+  }
+
+  /* ---------- scroll reveal ---------- */
+
+  .cafe-reveal {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition:
+      opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .cafe-reveal[data-visible="true"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (scripting: none) {
+  .cafe-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cafe-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cafe-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cafe-badge {
+  from {
+    transform: scale(0.7);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes cafe-card-trace {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+.cafe-rise {
+  animation: cafe-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cafe-pop {
+  animation: cafe-pop 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cafe-badge-in {
+  animation: cafe-badge 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cafe-rise,
+  .cafe-pop,
+  .cafe-badge-in,
+  .cafe-card-trace {
+    animation: none !important;
+  }
+
+  .cafe-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cafe-root *,
+  .cafe-root *::before,
+  .cafe-root *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
