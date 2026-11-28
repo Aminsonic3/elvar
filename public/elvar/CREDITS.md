@@ -32,3 +32,18 @@ commissioned photography before launch. They are used under the
 | `collage-8.webp` | https://images.unsplash.com/photo-1579027989536-b7b1f875659b |
 | `collage-9.webp` | https://images.unsplash.com/photo-1517248135467-4c7edcad34c4 |
 | `collage-10.webp` | https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd |
+
+## Signature card variants
+
+The six files below are the cropped and graded images used only by the
+Signature Dishes carousel. They do not replace the shared menu, bag or Chef's
+Selection images.
+
+| File | Source |
+| --- | --- |
+| `signature/ribeye.webp` | https://images.unsplash.com/photo-1558030006-450675393462 |
+| `signature/linguine.webp` | https://images.unsplash.com/photo-1563379926898-05f4575a45d8 |
+| `signature/burger.webp` | https://images.unsplash.com/photo-1568901346375-23c9450c58cd |
+| `signature/pork.webp` | https://images.unsplash.com/photo-1432139555190-58524dae6a55 |
+| `signature/dessert.webp` | https://images.unsplash.com/photo-1551024506-0bccd828d307 |
+| `signature/old-fashioned.webp` | https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b |

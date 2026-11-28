@@ -11,6 +11,19 @@ import { useLanguage } from "./language-provider";
 import { SectionHead } from "./section-head";
 import { AddToBag } from "./add-to-bag";
 
+/**
+ * Signature-only crops. These do not change the shared menu images used by the
+ * bag, menu accordion or Chef's Selection.
+ */
+const SIGNATURE_IMAGES: Record<string, string> = {
+  ribeye: "/elvar/signature/ribeye.webp",
+  linguine: "/elvar/signature/linguine.webp",
+  burger: "/elvar/signature/burger.webp",
+  pork: "/elvar/signature/pork.webp",
+  dessert: "/elvar/signature/dessert.webp",
+  "old-fashioned": "/elvar/signature/old-fashioned.webp",
+};
+
 export function SignatureDishes() {
   const { lang, dir, copy } = useLanguage();
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -74,7 +87,7 @@ export function SignatureDishes() {
                   <Card className="elvar-dish-card">
                     <div className="elvar-dish-card__media">
                       <Image
-                        src={dish.image}
+                        src={SIGNATURE_IMAGES[dish.id] ?? dish.image}
                         alt={pick(dish.name, lang)}
                         fill
                         quality={80}
