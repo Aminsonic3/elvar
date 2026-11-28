@@ -18,6 +18,7 @@ export function Philosophy() {
         <SectionHead
           eyebrow={copy.philosophy.eyebrow}
           title={copy.philosophy.title}
+          intro={copy.philosophy.intro}
           id="elvar-philosophy-title"
         />
 

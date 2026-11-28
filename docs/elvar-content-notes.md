@@ -8,8 +8,8 @@ the following before launch:
 - **Testimonials** — the three guest notes in `copy.testimonials` are invented
   placeholders and are marked as such in code. Replace them with verified reviews
   or remove the section.
-- **Chef attribution** — “Navid Rahmani, Executive Chef” in
-  `copy.philosophy.quoteSource` is a placeholder name.
+- **Chef attribution** — the Philosophy quote is attributed to the ÉLVAR
+  kitchen team. Replace it with the confirmed chef name and role when available.
 - **Hours and dress code** — confirm the real service hours and house policy.
 - **Menu, prices, and Persian copy** — the 20 menu items and prices are a
   representative content model, not confirmed pricing. Prices are stored as whole

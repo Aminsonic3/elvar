@@ -57,13 +57,15 @@ const en = {
   philosophy: {
     eyebrow: "Our philosophy",
     title: "Fire, patience, and the discipline of less.",
+    intro:
+      "A short menu, shaped by the season and finished over live fire.",
     body: [
       "ÉLVAR began with a simple conviction: a great table is not abundance. It is precision.",
       "We source narrowly, cook over live flame, and let the ingredient finish the sentence.",
     ],
     quote:
-      "“The room, the light, the pause between courses — all of it is part of the recipe.”",
-    quoteSource: "Navid Rahmani, Executive Chef",
+      "“Fire does not hurry. It asks for the right ingredient, the right moment, and the patience to leave both alone.”",
+    quoteSource: "From the ÉLVAR kitchen",
     principles: [
       {
         title: "Sourced narrowly",
@@ -259,13 +261,14 @@ const fa: Copy = {
   philosophy: {
     eyebrow: "فلسفهٔ ما",
     title: "آتش، صبر، و نظمِ کم‌گویی.",
+    intro: "منویی کوتاه، شکل‌گرفته از فصل و تکمیل‌شده روی شعلهٔ زنده.",
     body: [
       "الوار با یک باور ساده آغاز شد: میزِ خوب، فراوانی نیست؛ دقت است.",
       "ما محدود و دقیق خرید می‌کنیم، روی شعلهٔ زنده می‌پزیم و می‌گذاریم مادهٔ اولیه جمله را تمام کند.",
     ],
     quote:
-      "«اتاق، نور، و مکث میان دوره‌ها؛ همهٔ این‌ها بخشی از دستورند.»",
-    quoteSource: "نوید رحمانی، سرآشپز اجرایی",
+      "«آتش شتاب نمی‌کند؛ مادهٔ درست، لحظهٔ درست، و صبرِ رها کردنِ آن دو را می‌خواهد.»",
+    quoteSource: "از آشپزخانهٔ الوار",
     principles: [
       {
         title: "خرید محدود",
