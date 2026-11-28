@@ -38,9 +38,10 @@ export function AmbientField({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduced = window.matchMedia(
+    const motionQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
-    ).matches;
+    );
+    let reduced = motionQuery.matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     let width = 0;
@@ -117,6 +118,19 @@ export function AmbientField({
       frame = window.requestAnimationFrame(tick);
     };
 
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      reduced = event.matches;
+      window.cancelAnimationFrame(frame);
+
+      if (reduced) {
+        draw();
+      } else if (visible) {
+        frame = window.requestAnimationFrame(tick);
+      }
+    };
+
+    motionQuery.addEventListener("change", onMotionChange);
+
     seed();
     draw();
 
@@ -147,6 +161,7 @@ export function AmbientField({
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("resize", onResize);
+      motionQuery.removeEventListener("change", onMotionChange);
       observer.disconnect();
     };
   }, [density, links]);

@@ -1377,6 +1377,8 @@ html:has(.elvar-root) body {
 /* ---------- brand experience collage ---------- */
 
 .elvar-collage {
+  --collage-wordmark-size: clamp(4.2rem, 15vw, 14rem);
+  --collage-wordmark-half: calc(var(--collage-wordmark-size) * 0.4);
   position: relative;
   display: flex;
   min-height: clamp(560px, 76vw, 880px);
@@ -1412,6 +1414,10 @@ html:has(.elvar-root) body {
 
 .elvar-collage[data-paused="true"] .elvar-collage__row,
 .elvar-collage:hover .elvar-collage__row {
+  animation-play-state: paused;
+}
+
+.elvar-collage[data-inview="false"] .elvar-collage__row {
   animation-play-state: paused;
 }
 
@@ -1458,15 +1464,11 @@ html:has(.elvar-root) body {
 }
 
 .elvar-collage__center {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.1rem;
-  padding: 2rem;
-  text-align: center;
+  display: grid;
+  place-items: center;
   pointer-events: none;
 }
 
@@ -1491,7 +1493,7 @@ html:has(.elvar-root) body {
   inset: 0;
   z-index: -1;
   font-family: var(--font-elvar-display), "Italiana", serif;
-  font-size: clamp(4.2rem, 15vw, 14rem);
+  font-size: var(--collage-wordmark-size);
   line-height: 0.8;
   letter-spacing: 0.05em;
   color: var(--el-gold);
@@ -1502,7 +1504,7 @@ html:has(.elvar-root) body {
 
 .elvar-wordmark {
   font-family: var(--font-elvar-display), "Italiana", serif;
-  font-size: clamp(4.2rem, 15vw, 14rem);
+  font-size: var(--collage-wordmark-size);
   font-weight: 400;
   line-height: 0.8;
   letter-spacing: 0.05em;
@@ -1519,11 +1521,18 @@ html:has(.elvar-root) body {
 }
 
 .elvar-collage__caption {
+  position: absolute;
+  z-index: 2;
+  top: calc(50% + var(--collage-wordmark-half) + 1.1rem);
+  inset-inline: 0;
+  width: min(24rem, calc(100% - 4rem));
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.45rem;
-  max-width: 24rem;
+  text-align: center;
+  pointer-events: none;
 }
 
 .elvar-collage__title {
