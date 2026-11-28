@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   experimental: {
     inlineCss: true,
   },
+  images: {
+    qualities: [70, 75, 76, 78, 80, 82],
+  },
   async redirects() {
     return [
       {
